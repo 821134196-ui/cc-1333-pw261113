@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 384" role="img" aria-label="逐段接管与整批屏障在五个剖面上的腾节点时间与空间对比">
+<style>
+        .surface{fill:#fcfcfb}
+        .title{font:700 19px system-ui,-apple-system,"Segoe UI",sans-serif;fill:#0b0b0b}
+        .subtitle{font:400 11px system-ui,-apple-system,"Segoe UI",sans-serif;fill:#898781}
+        .panel-title{font:600 13px system-ui,-apple-system,"Segoe UI",sans-serif;fill:#0b0b0b}
+        .caption{font:400 10px system-ui,-apple-system,"Segoe UI",sans-serif;fill:#898781}
+        .tick{font:400 10px system-ui,-apple-system,"Segoe UI",sans-serif;fill:#898781}
+        .xlabel{font:500 11px system-ui,-apple-system,"Segoe UI",sans-serif;fill:#52514e}
+        .vlabel{font:600 9px system-ui,-apple-system,"Segoe UI",sans-serif;fill:#52514e}
+        .legend{font:600 12px system-ui,-apple-system,"Segoe UI",sans-serif;fill:#0b0b0b}
+        .footer{font:400 10px system-ui,-apple-system,"Segoe UI",sans-serif;fill:#898781}
+        .grid{stroke:#e1e0d9;stroke-width:1}
+        .axis{stroke:#c3c2b7;stroke-width:1}
+        .bar-pw{fill:#2a78d6}
+        .bar-ba{fill:#eb6834}
+        .bar-pw:hover,.bar-ba:hover{opacity:0.82}
+        @media (prefers-color-scheme: dark){
+          .surface{fill:#1a1a19}
+          .title,.panel-title,.legend{fill:#f0efec}
+          .xlabel,.vlabel{fill:#c3c2b7}
+          .grid{stroke:#2c2c2a}
+          .axis{stroke:#383835}
+          .bar-pw{fill:#3987e5}
+          .bar-ba{fill:#d95926}
+        }
+        </style>
+<rect class="surface" x="0" y="0" width="1120" height="384"/>
+<text class="title" x="24" y="34">逐段接管 vs 整批屏障：腾节点时间与临时空间</text>
+<text class="subtitle" x="24" y="54">五个剖面 × 4 个确定性种子的均值；两种策略共用同一场景与故障计划；全部运行通过记录级 exactly-once 校验</text>
+<rect class="bar-pw" x="668" y="22" width="14" height="14" rx="3"/>
+<text class="legend" x="688" y="34">pointwise 逐段接管</text>
+<rect class="bar-ba" x="856" y="22" width="14" height="14" rx="3"/>
+<text class="legend" x="876" y="34">barrier 整批屏障</text>
+<text class="panel-title" x="24" y="90">腾出节点耗时（秒）</text>
+<text class="caption" x="24" y="106">DRAIN_BEGIN → RECLAIM_COMPLETE</text>
+<line class="grid" x1="68.0" y1="300.0" x2="354.0" y2="300.0"/>
+<text class="tick" x="62" y="303.0" text-anchor="end">0.0</text>
+<line class="grid" x1="68.0" y1="254.5" x2="354.0" y2="254.5"/>
+<text class="tick" x="62" y="257.5" text-anchor="end">2.5</text>
+<line class="grid" x1="68.0" y1="209.0" x2="354.0" y2="209.0"/>
+<text class="tick" x="62" y="212.0" text-anchor="end">5.0</text>
+<line class="grid" x1="68.0" y1="163.5" x2="354.0" y2="163.5"/>
+<text class="tick" x="62" y="166.5" text-anchor="end">7.5</text>
+<line class="grid" x1="68.0" y1="118.0" x2="354.0" y2="118.0"/>
+<text class="tick" x="62" y="121.0" text-anchor="end">10</text>
+<line class="axis" x1="68" y1="300" x2="354" y2="300"/>
+<path class="bar-pw" d="M78.4,300.0 L78.4,244.5 Q78.4,241.5 81.4,241.5 L92.6,241.5 Q95.6,241.5 95.6,244.5 L95.6,300.0 Z"><title>balanced / pointwise 逐段接管: 腾出节点耗时（秒） = 3.2 s (mean)</title></path>
+<text class="vlabel" x="87.0" y="237.5" text-anchor="middle">3.2</text>
+<path class="bar-ba" d="M97.6,300.0 L97.6,241.7 Q97.6,238.7 100.6,238.7 L111.8,238.7 Q114.8,238.7 114.8,241.7 L114.8,300.0 Z"><title>balanced / barrier 整批屏障: 腾出节点耗时（秒） = 3.4 s (mean)</title></path>
+<text class="vlabel" x="106.2" y="234.7" text-anchor="middle">3.4</text>
+<text class="xlabel" x="96.6" y="318" text-anchor="middle">balanced</text>
+<path class="bar-pw" d="M135.6,300.0 L135.6,157.1 Q135.6,154.1 138.6,154.1 L149.8,154.1 Q152.8,154.1 152.8,157.1 L152.8,300.0 Z"><title>late / pointwise 逐段接管: 腾出节点耗时（秒） = 8.0 s (mean)</title></path>
+<text class="vlabel" x="144.2" y="150.1" text-anchor="middle">8.0</text>
+<path class="bar-ba" d="M154.8,300.0 L154.8,153.8 Q154.8,150.8 157.8,150.8 L169.0,150.8 Q172.0,150.8 172.0,153.8 L172.0,300.0 Z"><title>late / barrier 整批屏障: 腾出节点耗时（秒） = 8.2 s (mean)</title></path>
+<text class="vlabel" x="163.4" y="146.8" text-anchor="middle">8.2</text>
+<text class="xlabel" x="153.8" y="318" text-anchor="middle">late</text>
+<path class="bar-pw" d="M192.8,300.0 L192.8,237.8 Q192.8,234.8 195.8,234.8 L207.0,234.8 Q210.0,234.8 210.0,237.8 L210.0,300.0 Z"><title>large / pointwise 逐段接管: 腾出节点耗时（秒） = 3.6 s (mean)</title></path>
+<text class="vlabel" x="201.4" y="230.8" text-anchor="middle">3.6</text>
+<path class="bar-ba" d="M212.0,300.0 L212.0,229.1 Q212.0,226.1 215.0,226.1 L226.2,226.1 Q229.2,226.1 229.2,229.1 L229.2,300.0 Z"><title>large / barrier 整批屏障: 腾出节点耗时（秒） = 4.1 s (mean)</title></path>
+<text class="vlabel" x="220.6" y="222.1" text-anchor="middle">4.1</text>
+<text class="xlabel" x="211.0" y="318" text-anchor="middle">large</text>
+<path class="bar-pw" d="M250.0,300.0 L250.0,284.5 Q250.0,281.5 253.0,281.5 L264.2,281.5 Q267.2,281.5 267.2,284.5 L267.2,300.0 Z"><title>bulk / pointwise 逐段接管: 腾出节点耗时（秒） = 1.0 s (mean)</title></path>
+<text class="vlabel" x="258.6" y="277.5" text-anchor="middle">1.0</text>
+<path class="bar-ba" d="M269.2,300.0 L269.2,270.9 Q269.2,267.9 272.2,267.9 L283.4,267.9 Q286.4,267.9 286.4,270.9 L286.4,300.0 Z"><title>bulk / barrier 整批屏障: 腾出节点耗时（秒） = 1.8 s (mean)</title></path>
+<text class="vlabel" x="277.8" y="263.9" text-anchor="middle">1.8</text>
+<text class="xlabel" x="268.2" y="318" text-anchor="middle">bulk</text>
+<path class="bar-pw" d="M307.2,300.0 L307.2,231.9 Q307.2,228.9 310.2,228.9 L321.4,228.9 Q324.4,228.9 324.4,231.9 L324.4,300.0 Z"><title>faulty / pointwise 逐段接管: 腾出节点耗时（秒） = 3.9 s (mean)</title></path>
+<text class="vlabel" x="315.8" y="224.9" text-anchor="middle">3.9</text>
+<path class="bar-ba" d="M326.4,300.0 L326.4,214.9 Q326.4,211.9 329.4,211.9 L340.6,211.9 Q343.6,211.9 343.6,214.9 L343.6,300.0 Z"><title>faulty / barrier 整批屏障: 腾出节点耗时（秒） = 4.8 s (mean)</title></path>
+<text class="vlabel" x="335.0" y="207.9" text-anchor="middle">4.8</text>
+<text class="xlabel" x="325.4" y="318" text-anchor="middle">faulty</text>
+<text class="panel-title" x="392" y="90">源节点峰值占用（MiB）</text>
+<text class="caption" x="392" y="106">已持久化分段 + 写入中的 .part</text>
+<line class="grid" x1="436.0" y1="300.0" x2="722.0" y2="300.0"/>
+<text class="tick" x="430" y="303.0" text-anchor="end">0.0</text>
+<line class="grid" x1="436.0" y1="254.5" x2="722.0" y2="254.5"/>
+<text class="tick" x="430" y="257.5" text-anchor="end">7.5</text>
+<line class="grid" x1="436.0" y1="209.0" x2="722.0" y2="209.0"/>
+<text class="tick" x="430" y="212.0" text-anchor="end">15</text>
+<line class="grid" x1="436.0" y1="163.5" x2="722.0" y2="163.5"/>
+<text class="tick" x="430" y="166.5" text-anchor="end">22</text>
+<line class="grid" x1="436.0" y1="118.0" x2="722.0" y2="118.0"/>
+<text class="tick" x="430" y="121.0" text-anchor="end">30</text>
+<line class="axis" x1="436" y1="300" x2="722" y2="300"/>
+<path class="bar-pw" d="M446.4,300.0 L446.4,298.2 Q446.4,296.3 448.3,296.3 L461.8,296.3 Q463.6,296.3 463.6,298.2 L463.6,300.0 Z"><title>balanced / pointwise 逐段接管: 源节点峰值占用（MiB） = 0.6 MiB (mean)</title></path>
+<path class="bar-ba" d="M465.6,300.0 L465.6,294.5 Q465.6,291.5 468.6,291.5 L479.8,291.5 Q482.8,291.5 482.8,294.5 L482.8,300.0 Z"><title>balanced / barrier 整批屏障: 源节点峰值占用（MiB） = 1.4 MiB (mean)</title></path>
+<text class="xlabel" x="464.6" y="318" text-anchor="middle">balanced</text>
+<path class="bar-pw" d="M503.6,300.0 L503.6,298.6 Q503.6,297.1 505.1,297.1 L519.4,297.1 Q520.8,297.1 520.8,298.6 L520.8,300.0 Z"><title>late / pointwise 逐段接管: 源节点峰值占用（MiB） = 0.5 MiB (mean)</title></path>
+<path class="bar-ba" d="M522.8,300.0 L522.8,293.6 Q522.8,290.6 525.8,290.6 L537.0,290.6 Q540.0,290.6 540.0,293.6 L540.0,300.0 Z"><title>late / barrier 整批屏障: 源节点峰值占用（MiB） = 1.6 MiB (mean)</title></path>
+<text class="xlabel" x="521.8" y="318" text-anchor="middle">late</text>
+<path class="bar-pw" d="M560.8,300.0 L560.8,269.8 Q560.8,266.8 563.8,266.8 L575.0,266.8 Q578.0,266.8 578.0,269.8 L578.0,300.0 Z"><title>large / pointwise 逐段接管: 源节点峰值占用（MiB） = 5.5 MiB (mean)</title></path>
+<text class="vlabel" x="569.4" y="262.8" text-anchor="middle">5.5</text>
+<path class="bar-ba" d="M580.0,300.0 L580.0,223.9 Q580.0,220.9 583.0,220.9 L594.2,220.9 Q597.2,220.9 597.2,223.9 L597.2,300.0 Z"><title>large / barrier 整批屏障: 源节点峰值占用（MiB） = 13.0 MiB (mean)</title></path>
+<text class="vlabel" x="588.6" y="216.9" text-anchor="middle">13.0</text>
+<text class="xlabel" x="579.0" y="318" text-anchor="middle">large</text>
+<path class="bar-pw" d="M618.0,300.0 L618.0,222.9 Q618.0,219.9 621.0,219.9 L632.2,219.9 Q635.2,219.9 635.2,222.9 L635.2,300.0 Z"><title>bulk / pointwise 逐段接管: 源节点峰值占用（MiB） = 13.2 MiB (mean)</title></path>
+<text class="vlabel" x="626.6" y="215.9" text-anchor="middle">13.2</text>
+<path class="bar-ba" d="M637.2,300.0 L637.2,146.5 Q637.2,143.5 640.2,143.5 L651.4,143.5 Q654.4,143.5 654.4,146.5 L654.4,300.0 Z"><title>bulk / barrier 整批屏障: 源节点峰值占用（MiB） = 25.8 MiB (mean)</title></path>
+<text class="vlabel" x="645.8" y="139.5" text-anchor="middle">25.8</text>
+<text class="xlabel" x="636.2" y="318" text-anchor="middle">bulk</text>
+<path class="bar-pw" d="M675.2,300.0 L675.2,298.2 Q675.2,296.4 677.1,296.4 L690.6,296.4 Q692.4,296.4 692.4,298.2 L692.4,300.0 Z"><title>faulty / pointwise 逐段接管: 源节点峰值占用（MiB） = 0.6 MiB (mean)</title></path>
+<path class="bar-ba" d="M694.4,300.0 L694.4,294.4 Q694.4,291.4 697.4,291.4 L708.6,291.4 Q711.6,291.4 711.6,294.4 L711.6,300.0 Z"><title>faulty / barrier 整批屏障: 源节点峰值占用（MiB） = 1.4 MiB (mean)</title></path>
+<text class="xlabel" x="693.4" y="318" text-anchor="middle">faulty</text>
+<text class="panel-title" x="760" y="90">峰值临时空间（MiB）</text>
+<text class="caption" x="760" y="106">.part + 中断孤儿 + 目标 staging</text>
+<line class="grid" x1="804.0" y1="300.0" x2="1090.0" y2="300.0"/>
+<text class="tick" x="798" y="303.0" text-anchor="end">0.0</text>
+<line class="grid" x1="804.0" y1="254.5" x2="1090.0" y2="254.5"/>
+<text class="tick" x="798" y="257.5" text-anchor="end">2.5</text>
+<line class="grid" x1="804.0" y1="209.0" x2="1090.0" y2="209.0"/>
+<text class="tick" x="798" y="212.0" text-anchor="end">5.0</text>
+<line class="grid" x1="804.0" y1="163.5" x2="1090.0" y2="163.5"/>
+<text class="tick" x="798" y="166.5" text-anchor="end">7.5</text>
+<line class="grid" x1="804.0" y1="118.0" x2="1090.0" y2="118.0"/>
+<text class="tick" x="798" y="121.0" text-anchor="end">10</text>
+<line class="axis" x1="804" y1="300" x2="1090" y2="300"/>
+<path class="bar-pw" d="M814.4,300.0 L814.4,295.9 Q814.4,292.9 817.4,292.9 L828.6,292.9 Q831.6,292.9 831.6,295.9 L831.6,300.0 Z"><title>balanced / pointwise 逐段接管: 峰值临时空间（MiB） = 0.4 MiB (mean)</title></path>
+<path class="bar-ba" d="M833.6,300.0 L833.6,296.3 Q833.6,293.3 836.6,293.3 L847.8,293.3 Q850.8,293.3 850.8,296.3 L850.8,300.0 Z"><title>balanced / barrier 整批屏障: 峰值临时空间（MiB） = 0.4 MiB (mean)</title></path>
+<text class="xlabel" x="832.6" y="318" text-anchor="middle">balanced</text>
+<path class="bar-pw" d="M871.6,300.0 L871.6,297.1 Q871.6,294.2 874.6,294.2 L885.9,294.2 Q888.8,294.2 888.8,297.1 L888.8,300.0 Z"><title>late / pointwise 逐段接管: 峰值临时空间（MiB） = 0.3 MiB (mean)</title></path>
+<path class="bar-ba" d="M890.8,300.0 L890.8,296.2 Q890.8,293.2 893.8,293.2 L905.0,293.2 Q908.0,293.2 908.0,296.2 L908.0,300.0 Z"><title>late / barrier 整批屏障: 峰值临时空间（MiB） = 0.4 MiB (mean)</title></path>
+<text class="xlabel" x="889.8" y="318" text-anchor="middle">late</text>
+<path class="bar-pw" d="M928.8,300.0 L928.8,229.5 Q928.8,226.5 931.8,226.5 L943.0,226.5 Q946.0,226.5 946.0,229.5 L946.0,300.0 Z"><title>large / pointwise 逐段接管: 峰值临时空间（MiB） = 4.0 MiB (mean)</title></path>
+<text class="vlabel" x="937.4" y="222.5" text-anchor="middle">4.0</text>
+<path class="bar-ba" d="M948.0,300.0 L948.0,226.0 Q948.0,223.0 951.0,223.0 L962.2,223.0 Q965.2,223.0 965.2,226.0 L965.2,300.0 Z"><title>large / barrier 整批屏障: 峰值临时空间（MiB） = 4.2 MiB (mean)</title></path>
+<text class="vlabel" x="956.6" y="219.0" text-anchor="middle">4.2</text>
+<text class="xlabel" x="947.0" y="318" text-anchor="middle">large</text>
+<path class="bar-pw" d="M986.0,300.0 L986.0,145.2 Q986.0,142.2 989.0,142.2 L1000.2,142.2 Q1003.2,142.2 1003.2,145.2 L1003.2,300.0 Z"><title>bulk / pointwise 逐段接管: 峰值临时空间（MiB） = 8.7 MiB (mean)</title></path>
+<text class="vlabel" x="994.6" y="138.2" text-anchor="middle">8.7</text>
+<path class="bar-ba" d="M1005.2,300.0 L1005.2,195.3 Q1005.2,192.3 1008.2,192.3 L1019.4,192.3 Q1022.4,192.3 1022.4,195.3 L1022.4,300.0 Z"><title>bulk / barrier 整批屏障: 峰值临时空间（MiB） = 5.9 MiB (mean)</title></path>
+<text class="vlabel" x="1013.8" y="188.3" text-anchor="middle">5.9</text>
+<text class="xlabel" x="1004.2" y="318" text-anchor="middle">bulk</text>
+<path class="bar-pw" d="M1043.2,300.0 L1043.2,294.8 Q1043.2,291.8 1046.2,291.8 L1057.4,291.8 Q1060.4,291.8 1060.4,294.8 L1060.4,300.0 Z"><title>faulty / pointwise 逐段接管: 峰值临时空间（MiB） = 0.4 MiB (mean)</title></path>
+<path class="bar-ba" d="M1062.4,300.0 L1062.4,295.3 Q1062.4,292.3 1065.4,292.3 L1076.6,292.3 Q1079.6,292.3 1079.6,295.3 L1079.6,300.0 Z"><title>faulty / barrier 整批屏障: 峰值临时空间（MiB） = 0.4 MiB (mean)</title></path>
+<text class="xlabel" x="1061.4" y="318" text-anchor="middle">faulty</text>
+<text class="footer" x="24" y="356">数据 results/comparison.json · 复现 python -m migrator compare --seeds 4 · 柱顶为均值、悬停见精确值；配对同种子差值与空间反例解释见 REPORT.md 第 2、4 节。</text>
+</svg>

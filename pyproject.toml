@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "batch-migration-sim"
+version = "1.0.0"
+description = "Small-cluster batch-job migrator simulator: pointwise segment takeover vs barrier migration, with fault injection and record-level exactly-once verification"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "migration-lab" }]
+keywords = ["migration", "batch", "exactly-once", "fencing", "simulation", "decommission"]
+dependencies = []
+
+[project.scripts]
+migrator = "migrator.cli:main"
+
+[tool.setuptools]
+packages = ["migrator"]
+
+[tool.unittest]
+start-dir = "tests"
